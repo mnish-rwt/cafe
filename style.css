@@ -1,0 +1,181 @@
+/* Import a modern, clean font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Define a color palette and fonts for easy changes later */
+:root {
+    --primary-color: #a67b5b; /* A warm, coffee-like brown */
+    --text-color: #1A1A1A;
+    --bg-color: #F5EBE0;      /* A warm, cream white background (Old Lace) */
+    --card-bg: #e1e5cf;
+    --font-family: 'Poppins', sans-serif;
+}
+
+/* Basic Reset & Body Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Enables smooth scrolling for anchor links */
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Header Styling */
+header {
+    background-color: var(--card-bg);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    position: sticky; /* Makes the header stick to the top on scroll */
+    top: 0;
+    z-index: 100;
+    transition: padding 0.3s ease-in-out; /* Smooth transition for size change */
+}
+
+header h1 {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.75rem; /* Explicit font size for smooth transition */
+    transition: font-size 0.3s ease-in-out; /* Smooth transition for size change */
+}
+
+header h1 a {
+    text-decoration: none; /* Remove underline from the link */
+    color: inherit; /* Inherit the color from the h1 parent */
+    transition: transform 0.3s ease-in-out;
+    display: inline-block; /* Allows transform to work properly */
+}
+
+header h1 a:hover,
+header h1 a.active {
+    transform: scale(1.03); /* Slightly enlarges the text on hover or when active */
+}
+
+/* Navigation Styling */
+nav ul {
+    list-style: none; /* Removes the bullet points */
+    display: flex;
+    gap: 2rem; /* Adds space between nav items */
+}
+
+nav a {
+    text-decoration: none; /* Removes the underline from links */
+    color: var(--text-color);
+    font-weight: 600;
+    transition: color 0.3s ease, transform 0.3s ease, font-size 0.3s ease-in-out;
+    position: relative; /* Needed for the underline pseudo-element */
+    padding-bottom: 5px; /* Space for the underline */
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+nav a.active {
+    color: var(--primary-color);
+    transform: translateY(-2px); /* "Popup" effect */
+}
+
+
+/* Underline animation for nav links */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-color);
+    bottom: 0;
+    left: 0;
+    transform: scaleX(0); /* Start with no width */
+    transform-origin: center; /* Grow from the center */
+    transition: transform 0.3s ease-out;
+}
+
+nav a:hover::after {
+    transform: scaleX(1); /* Grow to full width on hover */
+}
+
+nav a.active::after {
+    transform: scaleX(1); /* Keep underline visible for active link */
+}
+
+/* Styles for the header when the page is scrolled */
+header.scrolled {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+header.scrolled h1 {
+    font-size: 1.4rem; /* Smaller font size for the brand name */
+}
+
+header.scrolled nav a {
+    font-size: 0.9rem; /* Smaller font size for nav links */
+}
+
+/* Main Content Styling */
+main {
+    max-width: 960px;
+    margin: 6rem auto; /* Centers the content and adds space from header */
+    padding: 0 1rem;
+}
+
+main section {
+    background-color: var(--card-bg);
+    padding: 4rem 2rem; 
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    scroll-margin-top: 6rem; 
+}
+
+
+.about-experience {
+    margin-top: 2rem;
+}
+
+
+.about-highlights {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.highlight-item {
+    flex: 1; /* Each item takes equal space */
+    text-align: center;
+}
+
+
+#welcome img {
+    width: 100%; 
+    height: auto; 
+    border-radius: 8px; 
+    margin-top: 1.5rem; 
+}
+
+h2, h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #777;
+    border-top: 1px solid #eee;
+}
